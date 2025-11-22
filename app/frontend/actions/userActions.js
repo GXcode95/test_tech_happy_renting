@@ -4,8 +4,10 @@ import { headers } from './utils'
 
 const formatParams = data => ({ user: { ...data } })
 
-const getUsers = () => axios.get('/api/web/users.json', { headers } )
-  .then(({ data }) => data).catch(() => toast.error('Oops...'))
+const getUsers = (searchQuery = '') =>
+  axios.get('/api/web/users.json', { headers, params: { q: searchQuery } })
+    .then(({ data }) => data)
+    .catch(() => toast.error('Oops...'))
 
 const getUser = ({ params: { id } }) => axios.get(`/api/web/users/${id}.json`, { headers } )
   .then(({ data }) => data).catch(() => toast.error('Oops...'))

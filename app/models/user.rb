@@ -9,4 +9,6 @@ class User < ApplicationRecord
 
   validates :first_name, :last_name, presence: true
   validates :role, inclusion: { in: roles.keys }
+
+  scope :search_by_email, ->(email) { where("email LIKE ?", "%#{email}%") }
 end

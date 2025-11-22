@@ -3,7 +3,7 @@ module Api
     class UsersController < ApplicationController
       before_action :get_user, only: [ :show, :update, :destroy ]
       def index
-        render json: User.all
+        render json: User.search_by_email(params[:q]).all
       end
 
       def show
