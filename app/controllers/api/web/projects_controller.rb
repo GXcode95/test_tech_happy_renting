@@ -21,7 +21,7 @@ module Api
       end
 
       def update
-        if @user.update(user_params)
+        if @project.update(project_params)
           render json: @project
         else
           render json: { errors: @project.errors.full_messages }, status: :unprocessable_content
