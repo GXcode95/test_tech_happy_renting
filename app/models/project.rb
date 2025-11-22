@@ -3,4 +3,8 @@ class Project < ApplicationRecord
 
   validates :title, presence: true
   validates :description, presence: true
+
+  def user_email
+    user.email
+  end
 end

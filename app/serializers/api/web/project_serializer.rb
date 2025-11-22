@@ -4,6 +4,7 @@ module Api::Web
                :title,
                :description,
                :user_id,
+               :user_email,
                :created_at,
                :updated_at
   end

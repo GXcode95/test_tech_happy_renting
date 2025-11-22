@@ -1,6 +1,6 @@
 import { useFormik } from 'formik'
 import { useLoaderData } from 'react-router-dom'
-import { updtateUser } from '@actions/userActions'
+import { updateUser } from '@actions/userActions'
 import { Drawer } from '@components'
 import UserForm from './userForm'
 
@@ -9,7 +9,7 @@ const EditUser = () => {
 
   const formik = onClose => useFormik({
     initialValues: { ...data },
-    onSubmit: values => updtateUser(data.id, values).then(() => onClose())
+    onSubmit: values => updateUser(data.id, values).then(() => onClose())
   })
 
   return (
