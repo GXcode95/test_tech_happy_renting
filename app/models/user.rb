@@ -1,6 +1,8 @@
 class User < ApplicationRecord
   include Decoratable
 
+  has_many :projects, dependent: :destroy
+
   delegate :full_name, to: :decorate
 
   enum :role, { member: 0, admin: 1 }
