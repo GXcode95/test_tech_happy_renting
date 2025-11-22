@@ -28,4 +28,8 @@ RSpec.describe User, type: :model do
   describe 'enums' do
     it { is_expected.to define_enum_for(:role).with_values(member: 0, admin: 1) }
   end
+
+  describe 'relationships' do
+    it { is_expected.to have_many(:projects).dependent(:destroy) }
+  end
 end

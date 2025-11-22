@@ -2,9 +2,11 @@ import { useLoaderData, Outlet, Link } from 'react-router-dom'
 import { Table, Card } from '@components'
 import { userDecorator } from '@decorators'
 import NewUserBtn from './newUserBtn.jsx'
-
+import UserSearch from './userSearch.jsx'
+import useUserSearch from '../hooks/useUserSearch.jsx'
 const Users = () => {
-  const data = useLoaderData()
+  const initialData = useLoaderData()
+  const { users, handleSearch } = useUserSearch(initialData)
 
   const show = id => (
     <Link to={`${id}`} className="text-sky-600 hover:text-sky-900">
@@ -39,7 +41,8 @@ const Users = () => {
   return (
     <>
       <Card title="List of users" action={<NewUserBtn />} >
-        <Table table={table} data={userDecorator(data)} />
+        <UserSearch onSearch={handleSearch} />
+        <Table table={table} data={userDecorator(users)} />
       </Card>
       <Outlet />
     </>
